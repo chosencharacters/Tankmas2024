@@ -374,7 +374,7 @@ class PlayState extends BaseState
 			}
 		}
 		#if newgrounds
-		if (unique_costumes >= 15)
+		if (unique_costumes >= 3)
 			Main.ng_api.medal_popup(Main.ng_api.medals.get("costume-party"));
 		#end
 		// trace(seen_costumes.length, unique_costumes);
