@@ -1,8 +1,7 @@
 **Tankmas 2024**
 
 *Co-Organizers*
-Squidly                 
-MrShmoods
+Squidly & MrShmoods
 
 *Lead Programmer*     
 Squidly                 
