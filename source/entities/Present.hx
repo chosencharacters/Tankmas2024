@@ -252,10 +252,7 @@ class Present extends Interactable
 			{
 				sstate(OPENED);
 				thumbnail.sstate("OPEN");
-				if (username == "tankmas-chronicles")
-					PlayState.self.openSubState(new TankmasChroniclesSubstate("intro-page-1"));
-				else
-					PlayState.self.openSubState(comic ? new ComicSubstate(username) : new ArtSubstate(username));
+				open_present_handler();
 				opened = true;
 
 				medal_was_unlocked = is_medal_unlock_enabled();
@@ -270,8 +267,7 @@ class Present extends Interactable
 			SaveManager.open_present(username, def.day, is_medal_unlock_enabled());
 
 			SoundPlayer.sound(Paths.get('present-open.ogg'));
-			PlayState.self.openSubState(comic ? new ComicSubstate(username) : new ArtSubstate(username));
-
+			open_present_handler();
 			SaveManager.save();
 		}
 
@@ -305,6 +301,14 @@ class Present extends Interactable
 
 		if (username.contains("kingcrowned") && day == 32)
 			Flags.set_bool("FINAL_PRESENT_OPENED");
+	}
+
+	function open_present_handler()
+	{
+		if (username == "tankmas-chronicles")
+			PlayState.self.openSubState(new TankmasChroniclesSubstate("intro-page-1"));
+		else
+			PlayState.self.openSubState(comic ? new ComicSubstate(username) : new ArtSubstate(username));
 	}
 
 	function give_opened_medal()
